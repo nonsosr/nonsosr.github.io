@@ -1,137 +1,199 @@
-<!doctype html>
+<!DOCTYPE html>
+<!--
+  Beginner version of my personal site.
+  Everything is in this one file: HTML for the content, CSS (inside <style>) for the looks,
+  and a small bit of JavaScript (inside <script>) for the clock.
+
+  Good places to learn more:
+    HTML basics:  https://developer.mozilla.org/en-US/docs/Learn/HTML
+    CSS basics:   https://developer.mozilla.org/en-US/docs/Learn/CSS
+    JS basics:    https://developer.mozilla.org/en-US/docs/Learn/JavaScript
+-->
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Chukwunonso Okpala</title>
-<meta name="description" content="First-class Computer Science graduate. I build things that work, and I am rebuilding the fundamentals underneath them." />
-<style>
-  :root{
-    --bg:#0e0f12;
-    --text:#e7e5df;
-    --muted:#a29e95;
-    --faint:#6c6a62;
-    --rule:#2e3138;
-    --white:#ffffff;
-    --serif:"Times New Roman", Times, Georgia, serif;
-    --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-  *{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:var(--serif);
-    font-size:clamp(18px, 1rem + 0.3vw, 19px);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-  }
+  <!-- Lets the page show any character correctly (like the · dot) -->
+  <meta charset="utf-8">
 
-  /* ---- terminal-style corner chrome (monospace) ---- */
-  .chrome{
-    position:fixed;
-    top:clamp(1rem, 3vw, 1.6rem);
-    font-family:var(--mono);
-    font-size:.74rem;
-    letter-spacing:.02em;
-    z-index:10;
-  }
-  .chrome--left{left:clamp(1rem, 4vw, 2rem);color:var(--white);}
-  .chrome--left .ldn{color:var(--muted);}
-  .chrome--right{right:clamp(1rem, 4vw, 2rem);color:var(--muted);}
-  .chrome--right a{
-    color:var(--muted);
-    text-decoration:none;
-    border-bottom:1px solid transparent;
-    padding-bottom:2px;
-    transition:color .18s ease, border-color .18s ease;
-  }
-  .chrome--right a:hover{color:var(--white);border-color:var(--white);}
-  .chrome a:focus-visible{outline:2px solid var(--white);outline-offset:3px;border-radius:2px;}
-  .sep{color:var(--rule);padding:0 .5rem;}
+  <!-- Makes the page fit properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  /* ---- centred serif core ---- */
-  main{
-    max-width:34rem;
-    margin:0 auto;
-    padding:clamp(5rem, 16vh, 10rem) clamp(1.5rem, 6vw, 2rem) 3rem;
-    text-align:center;
-  }
-  h1{
-    font-size:clamp(2.025rem, 6.2vw, 2.625rem);
-    font-weight:400;
-    letter-spacing:-.01em;
-    line-height:1.08;
-    margin:0 0 1.9rem;
-  }
-  p{margin:0 0 1.25rem;}
-  p.lead{color:var(--text);}
-  p.rest{color:var(--muted);}
-  p.rest em{color:var(--text);font-style:italic;}
-  p:last-child{margin-bottom:0;}
+  <!-- The text shown on the browser tab -->
+  <title>Chukwunonso Okpala</title>
 
-  main a{
-    color:inherit;
-    text-decoration:none;
-    border-bottom:1px solid var(--rule);
-    padding-bottom:1px;
-    transition:border-color .18s ease, color .18s ease;
-  }
-  main a:hover{border-color:var(--white);color:var(--white);}
-  main a:focus-visible{outline:2px solid var(--white);outline-offset:3px;border-radius:2px;}
+  <!-- A short summary that search engines like Google can show -->
+  <meta name="description" content="first-class cs grad. building toward low-latency systems, one foundation at a time. based in south london. non-league footballer on the side.">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
 
-  @media (prefers-reduced-motion:no-preference){
-    main > *{opacity:0;transform:translateY(9px);animation:rise .65s cubic-bezier(.2,.7,.2,1) forwards;}
-    main > *:nth-child(2){animation-delay:.05s;}
-    main > *:nth-child(3){animation-delay:.10s;}
-    main > *:nth-child(4){animation-delay:.15s;}
-    @keyframes rise{to{opacity:1;transform:none;}}
-  }
-</style>
+  <style>
+    /* ===== The whole page ===== */
+    body {
+      margin: 0;
+      background-color: #0e0f12;   /* very dark grey */
+      color: #e7e5df;              /* off-white text */
+      /* Uses the computer's own monospace (code-style) font: SF Mono on Mac/iPhone,
+         Consolas on Windows, Liberation Mono on Linux. Same stack as belusochim.me. */
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 14px;
+      line-height: 1.6;            /* space between lines of text */
+      -webkit-font-smoothing: antialiased;   /* makes text look thinner/smoother on Mac */
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ===== Clock in the top-left corner ===== */
+    /* "position: fixed" keeps it in the same spot even when you scroll.
+       Learn more: https://developer.mozilla.org/en-US/docs/Web/CSS/position */
+    #clock {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      color: #ffffff;
+      font-size: 0.74rem;          /* "rem" = a multiple of the browser's base size (16px), so about 12px */
+      letter-spacing: 0.02em;      /* a tiny bit of extra space between letters */
+    }
+
+    /* ===== Links in the top-right corner ===== */
+    #top-links {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      font-size: 0.74rem;
+      letter-spacing: 0.02em;
+    }
+
+    #top-links a {
+      color: #a29e95;              /* light grey */
+      text-decoration: none;       /* removes the default underline */
+    }
+
+    /* ":hover" means "when the mouse is over it" */
+    #top-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* The little dots between the links */
+    .dot {
+      color: #2e3138;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    /* ===== Main text area ===== */
+    main {
+      max-width: 34rem;            /* stops lines getting too long to read (34 x 16px = 544px) */
+      padding: 140px 32px 110px 32px;  /* top, right, bottom, left */
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: normal;
+      margin-top: 0;
+      margin-bottom: 30px;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 22px;
+    }
+
+    /* Links inside the main text */
+    main a {
+      color: #e7e5df;
+      text-decoration: none;
+      border-bottom: 1px solid #2e3138;   /* a thin, subtle underline */
+    }
+
+    main a:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    /* ===== A gentle fade-in when the page loads ===== */
+    /* Learn about animations: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations/Using_CSS_animations */
+    main {
+      animation: fade-in 0.6s ease-out;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+  </style>
 </head>
+
 <body>
-  <div class="chrome chrome--left"><span id="clock">LDN&nbsp;--:--</span></div>
-  <nav class="chrome chrome--right">
-    <a href="mailto:nonsokpala@outlook.com">Email</a><span class="sep">·</span><a href="https://github.com/nonsosr" target="_blank" rel="noopener">GitHub</a><span class="sep">·</span><a href="https://www.linkedin.com/in/nonsookpala/" target="_blank" rel="noopener">LinkedIn</a>
+
+  <!-- The clock. JavaScript at the bottom of the page fills in the time. -->
+  <div id="clock">london: --:--</div>
+
+  <!-- Links in the top-right corner -->
+  <!-- target="_blank" opens the link in a new tab -->
+  <nav id="top-links">
+    <a href="mailto:nonsokpala@outlook.com">email</a>
+    <span class="dot">·</span>
+    <a href="https://github.com/nonsosr" target="_blank">github</a>
+    <span class="dot">·</span>
+    <a href="https://www.linkedin.com/in/nonsookpala/" target="_blank">linkedIn</a>
   </nav>
 
+  <!-- The main content -->
   <main>
-    <h1>Chukwunonso Okpala</h1>
 
-    <p class="lead">I'm a first-class Computer Science graduate. This year I'm building things and
-      going back over the fundamentals properly: C and systems programming, proof and computability,
-      and the mathematics underneath both. I'm applying for a master's at Imperial for 2027, and
-      working towards software engineering in low-latency and trading systems.</p>
+    <p>hi! i'm nonso.</p>
 
-    <p class="rest">I built and run
-      <a href="https://leariverfc.co.uk" target="_blank" rel="noopener">leariverfc.co.uk</a>,
-      the website for a Sunday league football club. Five pages, which are written with no frameworks
-      and no build tools, so it loads fast and there is very little that can break. Publishing a
-      change takes one save, and the site works on an old phone and with a screen reader.
-      <a href="https://github.com/nonsosr/lea-river-fc" target="_blank" rel="noopener">The code is public.</a></p>
+    <p>
+      i'm a first-class cs grad from the uni of reading. rebuilding my foundations from
+      the ground up, properly. building toward low-latency systems.
+      based in south london. applying to imperial for a master's in 2027.
+    </p>
 
-    <p class="rest">My
-      <a href="https://github.com/nonsosr/predictive-analysis-of-football-statistics" target="_blank" rel="noopener">dissertation</a>
+    <p>
+      currently maintaining
+      <a href="https://leariverfc.co.uk" target="_blank">leariverfc.co.uk</a>.
+      a website for a sunday league football club. which is five pages, written with no frameworks
+      and no build tools. it loads fast and there is very little that can break. the site works on
+      an old phone and with a screen reader.
+      <a href="https://github.com/nonsosr/lea-river-fc" target="_blank">the code is public.</a>
+    </p>
+
+    <p>
+      my
+      <a href="https://github.com/nonsosr/predictive-analysis-of-football-statistics" target="_blank">dissertation</a>
       predicted how footballers perform, from 12,848 player seasons across Europe's top five
-      leagues. I gathered and cleaned the data myself, tested the model only on seasons it had never
-      seen, and built it to explain each prediction instead of just producing a number. It also
-      grouped attackers into five recognisable playing styles.</p>
+      leagues. i gathered and cleaned the data myself, tested the model only on seasons it had never
+      seen, and built it to explain each prediction instead of just producing a number. it also
+      grouped attackers into five recognisable playing styles.
+    </p>
 
-    <p class="rest">Outside of software, I play football as a winger in the English
-      non-league pyramid, and bring the same drive for compounding
-      improvement to everything I do.</p>
+    <p>away from cs, i play non-league football and i'm into jdm cars and drifting.</p>
+
   </main>
 
   <script>
-    function tick(){
-      try{
-        var t = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
-        document.querySelector('#clock').innerHTML = '<span class="ldn">LDN</span>\u00A0' + t;
-      }catch(e){}
+    // This function works out the current time in London and puts it in the clock box.
+    function showLondonTime() {
+      var now = new Date();
+
+      // toLocaleTimeString turns the date into text like "14:05".
+      // Learn more: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleTimeString
+      var time = now.toLocaleTimeString("en-GB", {
+        timeZone: "Europe/London",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      document.getElementById("clock").textContent = "london: " + time;
     }
-    tick(); setInterval(tick, 15000);
+
+    // Show the time straight away...
+    showLondonTime();
+
+    // ...then update it every 15 seconds (15000 milliseconds).
+    setInterval(showLondonTime, 15000);
   </script>
+
 </body>
 </html>
